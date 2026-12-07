@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LEO Dublin Export Programme 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: light-dark(#ffffff, #121211);
+            --paper: light-dark(#f6f4f1, #1a1a18);
+            --ink: light-dark(#141413, #efede6);
+            --mute: light-dark(#57544f, #aaa69d);
+            --line: light-dark(#e4dfd8, #2f2c28);
+            --black: #0c0c0b;
+            --gold: #dcb283;
+            --gold-hi: #f8d2a4;
+            --goldtx: light-dark(#94653a, #ecc597);
+            --green: light-dark(#1d6b45, #45b27a);
+            --greenbg: #1d6b45;
+            --foil: linear-gradient(115deg, #b28056 0%, #f8d2a4 26%, #d0a172 46%, #fbe3c4 62%, #b88a5c 84%, #e2b98b 100%)
+        }
+
+        :root[data-theme=light] {
+            color-scheme: light
+        }
+
+        :root[data-theme=dark] {
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box;
+            min-width: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16.5px/1.6 Inter, system-ui, sans-serif;
+            overflow-x: clip
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Montserrat, Inter, sans-serif;
+            line-height: 1.08;
+            text-wrap: balance;
+            margin: 0 0 .5em
+        }
+
+        h1 {
+            font-size: clamp(34px, 5.2vw, 52px);
+            font-weight: 800
+        }
+
+        h2 {
+            font-size: clamp(28px, 3.4vw, 38px);
+            font-weight: 800
+        }
+
+        h3 {
+            font-size: 19px;
+            font-weight: 700
+        }
+
+        p {
+            margin: 0 0 1em;
+            max-width: 68ch
+        }
+
+        a {
+            color: inherit
+        }
+
+        .wrap {
+            max-width: 1240px;
+            margin: 0 auto
+        }
+
+        .band {
+            padding: clamp(40px, 5.5vw, 80px) max(5vw, 16px)
+        }
+
+        .alt {
+            background: var(--paper)
+        }
+
+        .dark {
+            background: var(--black);
+            color: #f3f1ea
+        }
+
+        .foil {
+            background: var(--foil);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .rule {
+            width: 64px;
+            height: 3px;
+            background: var(--foil);
+            border: 0;
+            margin: 0 0 18px
+        }
+
+        header.top {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: var(--black);
+            color: #f3f1ea;
+            border-bottom: 1px solid #2c241b;
+            padding: 8px max(5vw, 16px)
+        }
+
+        header.top .wrap {
+            display: flex;
+            gap: 8px 22px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .logo {
+            display: block;
+            margin-right: auto;
+            line-height: 0
+        }
+
+        .logo img {
+            height: 76px;
+            width: auto
+        }
+
+        header.top nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap
+        }
+
+        header.top nav a {
+            text-decoration: none;
+            font-size: 14.5px;
+            opacity: .85;
+            padding: 8px 0
+        }
+
+        header.top nav a:hover {
+            opacity: 1;
+            color: var(--gold-hi)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 10px 24px;
+            border-radius: 4px;
+            background: var(--foil);
+            color: #1a120a !important;
+            text-decoration: none;
+            border: 0;
+            font: 700 15.5px Montserrat, Inter, sans-serif;
+            cursor: pointer;
+            box-shadow: 0 2px 0 #7a5233
+        }
+
+        .btn:hover {
+            filter: brightness(1.06)
+        }
+
+        .btn.green {
+            background: var(--greenbg);
+            color: #fff !important;
+            box-shadow: 0 2px 0 #0f4029
+        }
+
+        .btn.line {
+            background: transparent;
+            color: inherit !important;
+            border: 1.5px solid var(--gold);
+            box-shadow: none
+        }
+
+        header.top .btn {
+            min-height: 40px;
+            padding: 6px 16px;
+            font-size: 14px
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--gold-hi);
+            outline-offset: 2px
+        }
+
+        .hero {
+            padding-bottom: 0
+        }
+
+        .hero .wrap {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            gap: clamp(20px, 4vw, 56px);
+            align-items: center
+        }
+
+        .hero .lede {
+            font-size: 18px;
+            color: #d8d3c8
+        }
+
+        .hero .cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 24px 0 18px
+        }
+
+        .count {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            font-size: 14px;
+            color: var(--gold-hi);
+            border: 1px solid #5c4430;
+            border-radius: 999px;
+            padding: 4px 12px;
+            margin-bottom: 16px
+        }
+
+        .count i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #45b27a;
+            display: inline-block
+        }
+
+        .small {
+            font-size: 14.5px;
+            color: #bbb6aa
+        }
+
+        .art {
+            position: relative;
+            aspect-ratio: 1/1;
+            max-height: 500px;
+            width: 100%
+        }
+
+        .art svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%
+        }
+
+        .badges {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-top: clamp(28px, 4vw, 48px);
+            border-top: 1px solid #33291f
+        }
+
+        .badges div {
+            padding: 22px 18px;
+            border-right: 1px solid #33291f;
+            display: flex;
+            gap: 14px;
+            align-items: center
+        }
+
+        .badges div:last-child {
+            border-right: 0
+        }
+
+        .badges b {
+            font: 800 clamp(24px, 2.6vw, 30px)/1 Montserrat;
+            white-space: nowrap
+        }
+
+        .badges span {
+            font-size: 14.5px;
+            color: #d8d3c8;
+            line-height: 1.35
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: clamp(24px, 4vw, 64px)
+        }
+
+        .keys {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .keys li {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .keys li b {
+            font-family: Montserrat;
+            text-align: right;
+            color: var(--goldtx)
+        }
+
+        .obj {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 26px
+        }
+
+        .obj div {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 22px
+        }
+
+        .obj svg {
+            width: 34px;
+            height: 34px;
+            margin-bottom: 10px;
+            color: var(--green)
+        }
+
+        .obj p {
+            color: var(--mute);
+            margin: 0;
+            font-size: 15.5px
+        }
+
+        .fmt {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+            margin: 26px 0 8px
+        }
+
+        .fmt div {
+            border-top: 3px solid var(--green);
+            padding-top: 14px
+        }
+
+        .fmt p {
+            color: var(--mute);
+            font-size: 15.5px
+        }
+
+        .sched {
+            list-style: none;
+            padding: 0;
+            margin: 28px 0 0
+        }
+
+        .sched li {
+            display: grid;
+            grid-template-columns: 160px minmax(0, 1fr);
+            gap: 22px;
+            padding: 22px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .date {
+            font: 800 34px/1 Montserrat;
+            white-space: nowrap;
+            color: var(--goldtx)
+        }
+
+        .date small {
+            display: block;
+            font: 500 14px Inter;
+            color: var(--mute);
+            margin-top: 6px
+        }
+
+        .tag {
+            display: inline-block;
+            font: 600 12.5px Inter;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--greenbg);
+            color: #fff;
+            margin-left: 6px;
+            vertical-align: middle
+        }
+
+        .sched p {
+            color: var(--mute)
+        }
+
+        .sched .dl {
+            color: var(--ink);
+            font-size: 15px;
+            border-left: 3px solid var(--gold);
+            padding-left: 12px
+        }
+
+        details summary {
+            cursor: pointer;
+            font-weight: 600;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            color: var(--green)
+        }
+
+        details ul {
+            margin: 0 0 6px;
+            padding-left: 20px;
+            color: var(--mute)
+        }
+
+        .grant {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+            gap: clamp(24px, 4vw, 64px);
+            align-items: center
+        }
+
+        .grant .big {
+            font: 800 clamp(52px, 8vw, 88px)/1 Montserrat
+        }
+
+        .grant ul {
+            padding-left: 20px;
+            color: #d8d3c8
+        }
+
+        .quotes {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 22px
+        }
+
+        h3.sub {
+            margin: 30px 0 0;
+            color: var(--goldtx);
+            font-size: 16px
+        }
+
+        blockquote {
+            margin: 0;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--gold);
+            border-radius: 6px;
+            padding: 26px
+        }
+
+        blockquote p {
+            font-size: 16.5px
+        }
+
+        blockquote footer {
+            color: var(--mute);
+            font-size: 14.5px
+        }
+
+        blockquote b {
+            display: block;
+            color: var(--ink);
+            font-family: Montserrat
+        }
+
+        .team {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            margin-top: 22px
+        }
+
+        .person {
+            display: grid;
+            grid-template-columns: 76px minmax(0, 1fr);
+            gap: 18px
+        }
+
+        .mono {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: var(--black);
+            display: grid;
+            place-items: center;
+            border: 2px solid var(--gold)
+        }
+
+        .mono span {
+            font: 800 24px Montserrat
+        }
+
+        .person .cred {
+            color: var(--goldtx);
+            font-size: 14.5px;
+            font-weight: 600;
+            margin-bottom: 8px
+        }
+
+        .person p {
+            color: var(--mute);
+            font-size: 15.5px
+        }
+
+        .apply .wrap {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: clamp(24px, 4vw, 56px)
+        }
+
+        .apply ol {
+            padding-left: 20px;
+            color: #d8d3c8
+        }
+
+        .apply li {
+            margin-bottom: 8px
+        }
+
+        .card {
+            background: var(--bg);
+            color: var(--ink);
+            border-radius: 8px;
+            padding: clamp(20px, 3vw, 32px);
+            border-top: 4px solid var(--gold)
+        }
+
+        .contact a {
+            color: var(--gold-hi)
+        }
+
+        form {
+            display: grid;
+            gap: 16px
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 15px;
+            display: grid;
+            gap: 6px
+        }
+
+        .hint {
+            font-weight: 400;
+            color: var(--mute);
+            font-size: 14px
+        }
+
+        input,
+        select,
+        textarea {
+            font: 16px Inter, sans-serif;
+            padding: 11px 12px;
+            border: 1.5px solid var(--line);
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 46px;
+            width: 100%
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold)
+        }
+
+        textarea {
+            min-height: 96px;
+            resize: vertical
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 16px
+        }
+
+        .ticks {
+            display: grid;
+            gap: 8px;
+            border: 0;
+            padding: 0;
+            margin: 0
+        }
+
+        .ticks legend {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 6px
+        }
+
+        .ticks label {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-weight: 400
+        }
+
+        .ticks input {
+            width: 22px;
+            height: 22px;
+            min-height: 0;
+            margin-top: 2px;
+            flex: none;
+            accent-color: var(--greenbg)
+        }
+
+        .result {
+            border-radius: 8px;
+            padding: 20px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            display: none;
+            margin-top: 16px
+        }
+
+        .result.on {
+            display: block
+        }
+
+        .result pre {
+            white-space: pre-wrap;
+            font: 14px/1.5 ui-monospace, Menlo, monospace;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 12px;
+            max-height: 260px;
+            overflow: auto
+        }
+
+        .warn {
+            color: #c0392b;
+            font-weight: 600
+        }
+
+        footer.site {
+            background: var(--black);
+            color: #bbb6aa;
+            padding: 44px max(5vw, 16px) 28px;
+            font-size: 14.5px
+        }
+
+        footer.site .cols {
+            display: grid;
+            grid-template-columns: 1fr repeat(3, minmax(0, 1.3fr));
+            gap: 28px;
+            margin-bottom: 28px;
+            align-items: start
+        }
+
+        footer.site img {
+            height: 84px;
+            width: auto
+        }
+
+        footer.site h3 {
+            color: #f3f1ea;
+            font-size: 15px
+        }
+
+        footer.site a {
+            color: var(--gold)
+        }
+
+        footer.site .base {
+            border-top: 1px solid #2c241b;
+            padding-top: 18px;
+            font-size: 13.5px
+        }
+
+        @media(max-width:960px) {
+
+            .hero .wrap,
+            .overview,
+            .grant,
+            .apply .wrap {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            .art {
+                max-height: 380px
+            }
+
+            .badges,
+            .fmt {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .badges div:nth-child(2) {
+                border-right: 0
+            }
+
+            .badges div:nth-child(-n+2) {
+                border-bottom: 1px solid #33291f
+            }
+
+            .obj {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            footer.site .cols {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:600px) {
+            header.top nav {
+                display: none
+            }
+
+            .logo img {
+                height: 62px
+            }
+
+            .badges,
+            .fmt,
+            .obj,
+            .quotes,
+            .team,
+            .row,
+            footer.site .cols {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            .badges div {
+                border-right: 0;
+                border-bottom: 1px solid #33291f
+            }
+
+            .sched li {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 6px
+            }
+
+            .date {
+                font-size: 28px
+            }
+
+            .person {
+                grid-template-columns: 56px minmax(0, 1fr)
+            }
+
+            .mono {
+                width: 56px;
+                height: 56px
+            }
+
+            .mono span {
+                font-size: 18px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="wrap">
+            <a class="logo" href="https://acinsights.ie" target="_blank" rel="noopener"><img src="logo.jpg"
+                    alt="AC Insights" width="73" height="56"></a>
+            <nav><a href="#overview">Overview</a><a href="#format">Format and dates</a><a href="#grant">Grant</a><a
+                    href="#presenters">Presenters</a><a href="#feedback">Feedback</a></nav>
+            <a class="btn" href="#apply">Register now</a>
+        </div>
+    </header>
+
+    <section class="band dark hero">
+        <div class="wrap">
+            <div>
+                <span class="count"><i></i><span id="count">Applications close Tuesday 15 December 2026</span></span>
+                <h1>Ready to grow <span class="foil">beyond Ireland?</span></h1>
+                <p class="lede">The LEO Dublin Export Sales and Technical Development Programme for Food and Drink
+                    Companies 2027 helps ambitious Dublin food and drink companies generate more leads, sales and
+                    revenue through structured export training, one-to-one expert consultancy, technical export guidance
+                    and qualified international leads.</p>
+                <div class="cta"><a class="btn" href="https://submit.link/5QO" target="_blank" rel="noopener">Register
+                        now</a></div>
+                <p class="small">Run by the four Dublin Local Enterprise Offices, led by LEO Dún Laoghaire-Rathdown.
+                    Delivered by AC Insights and Yvonne Scully &amp; Associates. Starts 28 January 2027.</p>
+            </div>
+            <div class="art" aria-hidden="true">
+                <svg viewBox="0 0 440 440">
+                    <defs>
+                        <linearGradient id="fg" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0" stop-color="#b28056" />
+                            <stop offset=".3" stop-color="#f8d2a4" />
+                            <stop offset=".55" stop-color="#d0a172" />
+                            <stop offset=".75" stop-color="#fbe3c4" />
+                            <stop offset="1" stop-color="#b88a5c" />
+                        </linearGradient>
+                        <radialGradient id="halo" cx="50%" cy="55%" r="55%">
+                            <stop offset="0" stop-color="#1d6b45" stop-opacity=".55" />
+                            <stop offset="1" stop-color="#0c0c0b" stop-opacity="0" />
+                        </radialGradient>
+                        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+                            <circle cx="2" cy="2" r="1.2" fill="#3a2f24" />
+                        </pattern>
+                    </defs>
+                    <rect width="440" height="440" fill="url(#dots)" />
+                    <circle cx="220" cy="240" r="200" fill="url(#halo)" />
+                    <path d="M70 360C120 330 140 280 180 270S250 250 270 200 330 120 380 80" fill="none"
+                        stroke="url(#fg)" stroke-width="5" stroke-linecap="round" />
+                    <path d="M70 360C120 330 140 280 180 270S250 250 270 200 330 120 380 80" fill="none"
+                        stroke="#fbe3c4" stroke-width="1" stroke-opacity=".6" stroke-dasharray="2 10" />
+                    <circle cx="70" cy="360" r="14" fill="#0c0c0b" stroke="url(#fg)" stroke-width="4" />
+                    <circle cx="70" cy="360" r="5" fill="#45b27a" />
+                    <text x="92" y="378" fill="#f3f1ea" font-family="Montserrat" font-weight="800"
+                        font-size="16">Dublin</text>
+                    <g fill="#0c0c0b" stroke="url(#fg)" stroke-width="3">
+                        <circle cx="180" cy="270" r="9" />
+                        <circle cx="270" cy="200" r="9" />
+                        <circle cx="380" cy="80" r="9" />
+                    </g>
+                    <g font-family="Inter" font-size="13" font-weight="600" fill="#ecc597"><text x="150" y="250">Market
+                            1</text><text x="282" y="214">Market 2</text><text x="316" y="62">Market 3</text></g>
+                    <g font-family="Inter" font-size="12" fill="#bbb6aa"><text x="40" y="410">Export Development
+                            Plan</text><text x="196" y="300">10 to 15 qualified leads</text><text x="290" y="132">First
+                            orders</text></g>
+                    <g transform="translate(300 300)">
+                        <rect width="110" height="72" rx="6" fill="#15130f" stroke="url(#fg)" stroke-width="2" /><text
+                            x="55" y="32" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="26"
+                            fill="url(#fg)">12</text><text x="55" y="54" text-anchor="middle" font-family="Inter"
+                            font-size="12" fill="#d8d3c8">places only</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+        <div class="wrap badges">
+            <div><b class="foil">1+ year</b><span>trading</span></div>
+            <div><b class="foil">€100,000</b><span>minimum turnover</span></div>
+            <div><b class="foil">4 LEOs</b><span>open to all Dublin LEO food and drink clients</span></div>
+            <div><b class="foil">Up to 3</b><span>export countries researched per company</span></div>
+        </div>
+    </section>
+
+    <section class="band" id="overview">
+        <div class="wrap overview">
+            <div>
+                <hr class="rule">
+                <h2>Programme overview</h2>
+                <p>The programme is tailored for food and drink SMEs that are already trading successfully and have the
+                    resources and ambition to scale into international markets. It takes participants on a structured,
+                    market-led journey, from assessing export readiness and carrying out market research, to developing
+                    an Export Development Plan and securing their first international leads.</p>
+                <p>What makes it different is access to <b>technical development expertise on labelling, customs and VAT
+                        compliance</b> in each target market. Through workshops, one-to-one consultancy and qualified
+                    leads, it builds the skills and strategies needed for exporting while tackling compliance,
+                    logistics, pricing and distribution. Each participant can research, analyse and prepare to export to
+                    up to three countries, and is connected to state supports and funding.</p>
+                <p>Run by the four Dublin Local Enterprise Offices and led by LEO Dún Laoghaire-Rathdown, the 2027
+                    programme builds on two LEO Dublin programmes delivered in 2026 for 22 food and drink companies.</p>
+            </div>
+            <div>
+                <h3>At a glance</h3>
+                <ul class="keys">
+                    <li><span>Places</span><b>12, first come, first served</b></li>
+                    <li><span>Fee per company</span><b>€200, highly subsidised</b></li>
+                    <li><span>Workshops</span><b>3 half days (2 in person, 1 online)</b></li>
+                    <li><span>One-to-one consultancy</span><b>3 full days</b></li>
+                    <li><span>Runs</span><b>28 Jan to end of April 2027</b></li>
+                    <li><span>Applications close</span><b>Tuesday 15 Dec 2026</b></li>
+                </ul>
+                <p class="hint" style="margin-top:12px">Every applicant is interviewed by the facilitators to make sure
+                    the programme is the right fit.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="band alt">
+        <div class="wrap">
+            <hr class="rule">
+            <h2>Programme objectives</h2>
+            <div class="obj" id="obj"></div>
+        </div>
+    </section>
+
+    <section class="band" id="format">
+        <div class="wrap">
+            <hr class="rule">
+            <h2>Programme format and dates</h2>
+            <div class="fmt">
+                <div>
+                    <h3>Workshops</h3>
+                    <p>3 interactive half-day workshops on export readiness, market research and strategy, sales
+                        development, funding and lead generation, with guest speakers from exporting food and drink
+                        companies.</p>
+                </div>
+                <div>
+                    <h3>One-to-one mentoring</h3>
+                    <p>3 full days of export consultancy tailored to your sector and target markets, including your
+                        personalised lead list and the finalised Export Development Plan.</p>
+                </div>
+                <div>
+                    <h3>Practical resources</h3>
+                    <p>Readiness checklists, market research guides, templates and funding reference materials after
+                        each workshop.</p>
+                </div>
+                <div>
+                    <h3>Follow-up</h3>
+                    <p>A touchpoint 2 to 3 weeks after the programme to review progress and agree next steps.</p>
+                </div>
+            </div>
+            <ol class="sched" id="sched"></ol>
+            <p class="hint">Please note: this programme is for food and drink clients of the four Dublin Local
+                Enterprise Offices. The owner or manager must attend all 3 workshops and all 3 consultancy sessions, as
+                this is a management development programme. In-person workshops are in Dún Laoghaire-Rathdown; venue to
+                be confirmed.</p>
+        </div>
+    </section>
+
+    <section class="band dark" id="grant">
+        <div class="wrap grant">
+            <div>
+                <hr class="rule">
+                <h2>Grant eligibility: LEO Market Explorer Grant</h2>
+                <p style="color:#d8d3c8">Your finished Export Development Plan is prepared to support an application for
+                    the LEO Market Explorer Grant. To qualify, a company needs to show its intention to internationalise
+                    through one of the following:</p>
+                <ul>
+                    <li>Completing the Export Accelerator or a similar LEO exporter programme</li>
+                    <li>Having an internationalisation plan</li>
+                    <li>Initial small-scale exports that can be increased</li>
+                </ul>
+                <p class="small">Grant terms are set by the Local Enterprise Offices. See <a
+                        href="https://www.localenterprise.ie/!IH0X2I" target="_blank" rel="noopener"
+                        style="color:var(--gold)">localenterprise.ie</a> for full details.</p>
+            </div>
+            <div>
+                <div class="big foil">€10,000</div>
+                <p style="color:#d8d3c8;font-size:18px">The grant is up to a maximum of €10,000 or 50% of eligible
+                    costs.</p><a class="btn green" href="#apply">Apply for a place</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="band" id="presenters">
+        <div class="wrap">
+            <hr class="rule">
+            <h2>Meet your presenters</h2>
+            <div class="team">
+                <div class="person">
+                    <div class="mono"><span class="foil">AC</span></div>
+                    <div>
+                        <h3>Alison Cummins</h3>
+                        <div class="cred">Lead Consultant, AC Insights · MSc (Hons), BSc (Hons) (TUD), B.Eng.</div>
+                        <p>Business consultant, food entrepreneur and process engineer. Alison built her own food
+                            business, supplying multiples, foodservice and processors and exporting worldwide as an
+                            Enterprise Ireland and Bord Bia High Potential Start-Up. She advises on regulatory
+                            compliance and accreditation for domestic and export markets, works with Enterprise Ireland,
+                            InterTradeIreland and LEOs nationwide, and lectures on the TU Dublin Food Business Masters.
+                        </p>
+                        <a href="https://acinsights.ie" target="_blank" rel="noopener">acinsights.ie</a>
+                    </div>
+                </div>
+                <div class="person">
+                    <div class="mono"><span class="foil">YS</span></div>
+                    <div>
+                        <h3>Yvonne Scully</h3>
+                        <div class="cred">Lead Consultant, Yvonne Scully &amp; Associates · MBS (TCD), MBA (UCD)</div>
+                        <p>Business consultant and food entrepreneur based in Dún Laoghaire, and an Enterprise Ireland
+                            Business Growth Advisor who has mentored over 40 clients through EI's consultancy panels.
+                            Yvonne has developed export plans with SMEs across Ireland and Northern Ireland, delivered
+                            InterTradeIreland trade missions and first-time exporter programmes, and founded Bia Kid
+                            Ltd, an EI High Potential Start-Up that exported to Britain and Northern Ireland.</p>
+                        <a href="https://www.yvonnescully.com" target="_blank" rel="noopener">yvonnescully.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="band alt" id="feedback">
+        <div class="wrap">
+            <hr class="rule">
+            <h2>Customer feedback</h2>
+            <h3 class="sub">From 2026 programme participants</h3>
+            <div class="quotes">
+                <blockquote>
+                    <p>“The LEO Dublin Export Sales and Technical Development Programme came at a really important time
+                        for Hytropics as we were looking to expand beyond the Irish market. Understanding how to
+                        position our products internationally, navigate different pricing and distribution structures
+                        and prepare for the technical requirements of new markets has been invaluable. We now have a
+                        much clearer direction for our international expansion and feel better equipped to turn those
+                        plans into reality.”</p>
+                    <footer><b>Anna Malsam, Director, Hytropics</b>LEO Dublin City client</footer>
+                </blockquote>
+                <blockquote>
+                    <p>“Completing the LEO Dublin Export Sales and Technical Development Programme has been an
+                        invaluable experience for us at Seafood Suppers. The practical advice, industry knowledge and
+                        guidance we received have really helped us go from strength to strength as a business. Yvonne
+                        and Alison were an absolute pleasure to work with, and their genuine interest in seeing
+                        businesses succeed made the programme all the more worthwhile. We would highly recommend it to
+                        any food and drink business looking to grow, develop and explore new market opportunities.”</p>
+                    <footer><b>Niall Sabongi, Seafood Suppers</b>LEO Fingal client</footer>
+                </blockquote>
+            </div>
+            <h3 class="sub">From our export development clients</h3>
+            <div class="quotes">
+                <blockquote>
+                    <p>“Working with Alison Cummins on developing the Snugabugz export plan was an invaluable
+                        experience. She is extremely knowledgeable and brought a wealth of insight to the process.
+                        Having run her own business, Alison really understands the challenges small businesses face and
+                        this made her guidance both practical and relevant. She provided a clear, concise and actionable
+                        export plan that has given us real direction and confidence moving forward. I would highly
+                        recommend Alison to any business looking to grow internationally.”</p>
+                    <footer><b>Dervla Arthurs, CEO, Snugabugz</b></footer>
+                </blockquote>
+                <blockquote>
+                    <p>“We had the privilege of working with Alison Cummins on the development of Spear &amp; Arrow’s
+                        Export Marketing Strategy. Alison brought exceptional expertise, structure, and clarity to the
+                        process, delivering a comprehensive strategy that was both visionary and practical. Her ability
+                        to analyse complex market opportunities—across Ireland, the UK, the EU and translate them into
+                        actionable sales, marketing, and operational plans has given us a clear roadmap for sustainable
+                        international growth. The strategy she produced not only reflects a deep understanding of our
+                        brand values and industry trends, but also provides measurable KPIs and export-focused solutions
+                        that will support us for years to come. Alison’s professionalism, attention to detail, and
+                        commitment to delivering excellence made her a pleasure to work with. We would highly recommend
+                        her to any business seeking to expand into new markets with confidence and clarity.”</p>
+                    <footer><b>Lynette McHendry, Founder and Director, Spear &amp; Arrow</b></footer>
+                </blockquote>
+                <blockquote>
+                    <p>“Before working with Yvonne, we had an ambition to expand our international footprint and become
+                        more strategic in our actions, but lacked a clear roadmap and structure for how to do it
+                        effectively and efficiently. After the Export Development Plan, we had a well-defined strategy
+                        that broke down the opportunities by market, gave us confidence in our priorities, and
+                        highlighted the practical steps we needed to take to grow in a stable fashion. As a result,
+                        we’re now moving forward with clarity, targeting the right markets with a much stronger chance
+                        of success in the near future.”</p>
+                    <footer><b>Dustin Khan, Founder and Director</b></footer>
+                </blockquote>
+                <blockquote>
+                    <p>“Working with Alison Cummins at AC Insights has been a huge help for Honestly.ie. Her expertise
+                        and guidance were invaluable in getting our shelf life and processes right. This was a very
+                        complicated and stressful part of the business for us to navigate but thanks to Alison’s
+                        support, we now have full confidence in our products reaching customers at their best quality
+                        and with a longer shelf life without compromising our natural ingredients list. I’d highly
+                        recommend her to any food business looking for clear, professional insights and reliable
+                        results.”</p>
+                    <footer><b>Joe Gould, CEO, Honestly t/a 6 Pack Snacks</b></footer>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <section class="band dark apply" id="apply">
+        <div class="wrap">
+            <div>
+                <hr class="rule">
+                <h2>Register your interest</h2>
+                <p style="font-size:18px">Don’t miss the chance to join Dublin’s leading export programme for food and
+                    drink companies. <b class="foil">Limited to 12 places!</b></p>
+                <p style="color:#d8d3c8">Applications go through the official LEO Dublin application form, hosted by LEO
+                    Dún Laoghaire-Rathdown, which passes each one to the facilitators and your own LEO. Places are
+                    strictly limited to 12, so apply early.</p>
+                <ol>
+                    <li>Check you meet the criteria above.</li>
+                    <li>Complete the online application form.</li>
+                    <li>Alison or Yvonne will contact you to arrange a short interview.</li>
+                </ol>
+                <p><a class="btn" href="https://submit.link/5QO" target="_blank" rel="noopener">Open the application
+                        form</a></p>
+                <p class="small">If the button doesn't open, go to <b style="color:#f3f1ea">submit.link/5QO</b>. Closing
+                    date Tuesday 15 December 2026, or earlier if all places are filled.</p>
+                <div class="contact">
+                    <h3 style="margin-top:28px">Questions?</h3>
+                    <p>Alison Cummins, AC Insights<br><a
+                            href="mailto:alisoncummins@outlook.com">alisoncummins@outlook.com</a> · <a
+                            href="tel:+353876204767">+353 87 620 4767</a></p>
+                    <p>Yvonne Scully, Yvonne Scully &amp; Associates<br><a
+                            href="mailto:yvonne@yvonnescully.com">yvonne@yvonnescully.com</a> · <a
+                            href="tel:+353872268170">+353 87 226 8170</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site">
+        <div class="wrap">
+            <div class="cols">
+                <div><img src="logo.jpg" alt="AC Insights" width="109" height="84"></div>
+                <div>
+                    <h3>The programme</h3>LEO Dublin Export Sales and Technical Development Programme for Food and Drink
+                    Companies 2027. Run by the Local Enterprise Offices of Dún Laoghaire-Rathdown, Fingal, South Dublin
+                    and Dublin City.
+                </div>
+                <div>
+                    <h3>Delivered by</h3>AC Insights, <a href="https://acinsights.ie" target="_blank"
+                        rel="noopener">acinsights.ie</a><br>Yvonne Scully &amp; Associates, <a
+                        href="https://www.yvonnescully.com" target="_blank" rel="noopener">yvonnescully.com</a>
+                </div>
+                <div>
+                    <h3>Contact AC Insights</h3><a href="mailto:Info@acinsights.ie">Info@acinsights.ie</a><br>+353 (0)45
+                    854613<br>Rahandoon, Sallins, Co Kildare<br><a href="https://www.linkedin.com/in/alisoncummins/"
+                        target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.facebook.com/ACInsights/"
+                        target="_blank" rel="noopener">Facebook</a>
+                </div>
+            </div>
+            <div class="base">© 2026 AC Insights. All rights reserved. Applications close Tuesday 15 December 2026.
+                Places are limited to 12 companies.</div>
+        </div>
+    </footer>
+
+    <script>
+        {
+            const $ = id => document.getElementById(id);
+            const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const ic = {
+                check: '<path d="M5 12l4 4 10-10"/>',
+                search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+                chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+                doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
+                users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c1.8.8 3 2.6 3.5 5.5"/>',
+                globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'
+            };
+            const obj = [
+                ['check', 'Export readiness', 'Assess readiness, market potential and capability gaps with a structured diagnostic across six business pillars.'],
+                ['search', 'Market research', 'Learn competitor mapping, pricing, distribution and compliance research for up to three target countries.'],
+                ['doc', 'Export Development Plan', 'Build a tailored 3-year plan with route to market, sales, marketing and projections, ready for a Market Explorer Grant application.'],
+                ['globe', 'Technical compliance', 'Expert guidance on labelling, customs, VAT, export codes and logistics for each target market.'],
+                ['users', 'Qualified leads', 'Receive 10 to 15 qualified trade customer and distributor leads, and practise your pitch for buyer meetings.'],
+                ['chart', 'Sales growth and funding', 'A 3-year Export Sales Growth Plan, export pricing, financial forecasts, a sales presentation and a funding plan.']];
+            $('obj').innerHTML = obj.map(([i, t, d]) => `<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+            const sched = [
+                ['28 Jan', 'Thursday, 2027', 'Workshop 1: Business and initial market mapping', 'Half day, in person', 'Export readiness across six business pillars, product suitability for export, and first mapping of competitors, channels, pricing and regulations. Includes the dos and don\'ts of using AI throughout the programme.', 'Consultancy day 1: onsite diagnostic', ['Export readiness diagnostic with your consultant', 'Prioritising markets by size, access, competition and cost of entry', 'B2B, retail, foodservice and e-commerce routes; export pricing essentials', 'Leave with an export readiness report and a draft Export Development Plan'], 'Export Readiness Checklist and Market Data Templates'],
+                ['25 Feb', 'Thursday, 2027', 'Workshop 2: Market selection and export strategy', 'Half day, online', 'Prioritise markets with a scoring tool and cover technical export requirements (VAT, customs, export codes, labelling), cost-plus pricing, forecasts and your sales presentation. Guest speaker with Q&A.', 'Consultancy day 2: strategy and plan', ['Justify your target countries from your research', 'Sales and marketing plan, growth plan and pricing models', 'Market entry routes and logistics', 'Start building your list of qualified leads'], 'Draft Export Development Plan, draft Export Sales Growth Plan, cost-plus pricing models, financial forecasts and export-led sales presentation'],
+                ['15 Apr', 'Thursday, 2027', 'Workshop 3: Resources, funding and market contact', 'Half day, in person', 'Cash flow and risk, digital and B2B sales skills, trade show preparation, approaching your leads, buyer-meeting role play, store audit insights and export grants and supports. Guest speaker.', 'Consultancy day 3: final plan and leads', ['Finalise your Export Development Plan and sales presentation', 'Receive your tailored list of 10 to 15 qualified leads', 'First contact, pitch and follow-up recommendations', 'A 6 to 12 month sales and marketing roadmap'], 'Final Export Development Plan, final 3-year Export Sales Growth Plan, export pricing and forecasts, final sales presentation, funding plan and Sales Action Guide']];
+            $('sched').innerHTML = sched.map(([d, s, t, tag, p, c, l, dl]) => `<li><div class="date">${d}<small>${s}</small></div><div><h3>${t} <span class="tag">${tag}</span></h3><p>${esc(p)}</p><p class="dl"><b>Deliverables:</b> ${dl}</p><details><summary>Then: ${c}</summary><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></details></div></li>`).join('');
+            const close = new Date(2026, 11, 15, 23, 59), now = new Date(), days = Math.ceil((close - now) / 864e5);
+            $('count').textContent = days < 0 ? 'Applications have closed. Contact us about the waiting list' : days === 0 ? 'Last day: applications close today' : `Applications close Tuesday 15 December · ${days} day${days > 1 ? 's' : ''} left`;
+        }
+    </script>
+</body>
+
+</html>
